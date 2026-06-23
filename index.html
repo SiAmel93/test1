@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>춘천 1박 2일 가족 여행 🏡</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+      background: #f5f3ee;
+      color: #2c2c2c;
+      line-height: 1.7;
+      padding: 0 0 3rem;
+    }
+
+    /* ===== Container ===== */
+    .container { max-width: 720px; margin: 0 auto; padding: 0 1rem; }
+
+    /* ===== Header ===== */
+    .hero {
+      background: linear-gradient(135deg, #3a7d5c 0%, #2b5e44 100%);
+      color: #fff;
+      padding: 2.5rem 1rem 2rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; }
+    .hero p { margin-top: 0.4rem; font-size: 0.95rem; opacity: 0.85; }
+
+    /* ===== Card ===== */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      padding: 1.25rem 1.125rem;
+      margin-top: 1rem;
+    }
+    .card:first-of-type { margin-top: 1.25rem; }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2b5e44;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.8rem;
+      border-bottom: 2px solid #e8e3da;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ===== Trip Summary ===== */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 1rem;
+    }
+    .summary-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .summary-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #8a8070;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .summary-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #2c2c2c;
+    }
+    .summary-full { grid-column: 1 / -1; }
+
+    /* ===== Tags ===== */
+    .tag-group { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #edebe7;
+      color: #4a4a4a;
+    }
+    .tag-green { background: #dff0e6; color: #2b5e44; }
+    .tag-red { background: #fce8e6; color: #b3392e; }
+
+    /* ===== Timeline ===== */
+    .day-header {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2b5e44;
+      margin: 0 0 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .day-sub {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #8a8070;
+    }
+    .timeline { list-style: none; }
+    .timeline li {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f0ede8;
+    }
+    .timeline li:last-child { border-bottom: none; }
+    .tl-time {
+      flex: 0 0 5.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #6b6b6b;
+      padding-top: 0.1rem;
+    }
+    .tl-content { flex: 1; font-size: 0.9rem; }
+    .tl-content strong { color: #2c2c2c; }
+    .tl-note {
+      display: block;
+      font-size: 0.78rem;
+      color: #8a8070;
+      margin-top: 0.1rem;
+    }
+
+    /* ===== Tables ===== */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+    }
+    .data-table th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: #8a8070;
+      padding: 0.35rem 0.4rem;
+      border-bottom: 1px solid #e8e3da;
+    }
+    .data-table td {
+      padding: 0.5rem 0.4rem;
+      border-bottom: 1px solid #f0ede8;
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table .rank {
+      display: inline-block;
+      width: 1.3rem;
+      height: 1.3rem;
+      line-height: 1.3rem;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 50%;
+      background: #edebe7;
+      color: #4a4a4a;
+    }
+    .data-table .rank-1 { background: #3a7d5c; color: #fff; }
+    .data-table .rank-2 { background: #5a9a7a; color: #fff; }
+
+    /* ===== Checklist ===== */
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid #f0ede8;
+      font-size: 0.9rem;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist input[type="checkbox"] {
+      margin-top: 0.2rem;
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: #3a7d5c;
+      flex-shrink: 0;
+    }
+    .checklist .cat {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      background: #edebe7;
+      color: #6b6b6b;
+      margin-left: 0.3rem;
+    }
+    .checklist .cat-accom { background: #dff0e6; color: #2b5e44; }
+    .checklist .cat-food { background: #fef3d5; color: #8a6d1b; }
+    .checklist .cat-transport { background: #dbeafe; color: #1a4b8a; }
+    .checklist .cat-prep { background: #f3e8ff; color: #5b3a8a; }
+
+    /* ===== Alert ===== */
+    .alert {
+      background: #fff8e6;
+      border-left: 4px solid #e6a817;
+      padding: 0.8rem 1rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: #5a4a1a;
+      margin-top: 0.8rem;
+      line-height: 1.6;
+    }
+    .alert strong { color: #8a6d1b; }
+
+    /* ===== Footer ===== */
+    .footer {
+      text-align: center;
+      padding: 2rem 1rem 0;
+      font-size: 0.78rem;
+      color: #8a8070;
+    }
+    .footer a { color: #3a7d5c; text-decoration: none; }
+
+    /* ===== Section spacing ===== */
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mb-0 { margin-bottom: 0; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.4rem; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .timeline li { gap: 0.5rem; }
+      .tl-time { flex: 0 0 4.2rem; font-size: 0.75rem; }
+      .card { padding: 1rem 0.875rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="hero">
+    <h1>🌿 춘천 1박 2일 가족 여행</h1>
+    <p>2026. 8. 13(목) — 8. 14(금) &middot; 본인 + 부모님 &middot; 🚗 자가용</p>
+  </header>
+
+  <div class="container">
+
+    <!-- ==================== 여행 조건 요약 ==================== -->
+    <section class="card">
+      <h2 class="card-title">📋 여행 조건 요약</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="summary-label">목적지</span>
+          <span class="summary-value">강원도 춘천</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">일정</span>
+          <span class="summary-value">8/13(목) → 8/14(금), 1박 2일</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">인원</span>
+          <span class="summary-value">3명 (본인 + 부모님)</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">이동 수단</span>
+          <span class="summary-value">🚗 자가용 (서울 출발)</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">예산</span>
+          <span class="summary-value">총 60만원</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">숙소</span>
+          <span class="summary-value">독채 펜션 (1박)</span>
+        </div>
+        <div class="summary-item summary-full">
+          <span class="summary-label">꼭 할 것</span>
+          <span class="summary-value">🐔 닭갈비 먹기</span>
+        </div>
+      </div>
+      <div class="tag-group">
+        <span class="tag tag-green">🌳 펜션에서 여유</span>
+        <span class="tag tag-green">🖼️ 풍경 좋은 곳</span>
+        <span class="tag tag-green">🤫 조용한 분위기</span>
+        <span class="tag tag-red">🚫 줄서는 곳 싫어요</span>
+        <span class="tag tag-red">🚫 산길 운전 싫어요</span>
+        <span class="tag tag-red">🚫 해산물 제외</span>
+      </div>
+    </section>
+
+    <!-- ==================== 1일차 일정 ==================== -->
+    <section class="card">
+      <h2 class="card-title">📅 1일차 &mdash; 8월 13일 (목)</h2>
+      <p class="day-sub" style="margin-bottom:0.6rem; font-size:0.85rem; color:#8a8070;">
+        춘천으로 이동 + 펜션
+      </p>
+      <ul class="timeline">
+        <li>
+          <span class="tl-time">10:00</span>
+          <div class="tl-content">
+            <strong>🚗 서울 출발</strong>
+            <span class="tl-note">올림픽대로 → 서울양양고속도로</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">~11:30</span>
+          <div class="tl-content">
+            <strong>🛣️ 자가용 이동</strong>
+            <span class="tl-note">휴게소 잠시 들를 여유 있음</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">11:30~12:00</span>
+          <div class="tl-content">
+            <strong>🏙️ 춘천 도착</strong>
+            <span class="tl-note">IC 근처에서 가볍게 정리</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">12:00~13:30</span>
+          <div class="tl-content">
+            <strong>🐔 닭갈비 점심</strong>
+            <span class="tl-note">추천: 조약돌숯불닭갈비 / 우성닭갈비 본점</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">13:30~14:00</span>
+          <div class="tl-content">
+            <strong>🛒 간단 장보기</strong>
+            <span class="tl-note">펜션에서 먹을 음료·간식 등</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">14:00~15:00</span>
+          <div class="tl-content">
+            <strong>🏡 펜션 체크인</strong>
+            <span class="tl-note">짐 풀고 간단히 둘러보기</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">15:00~18:00</span>
+          <div class="tl-content">
+            <strong>🌿 펜션에서 여유 ⭐</strong>
+            <span class="tl-note">바깥 풍경 감상, 독채에서 가족과 휴식</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">18:00~19:30</span>
+          <div class="tl-content">
+            <strong>🍽️ 저녁식사</strong>
+            <span class="tl-note">펜션 바베큐 / 근처 식당 / 간단히 준비한 음식</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">19:30~</span>
+          <div class="tl-content">
+            <strong>🌙 펜션 휴식</strong>
+            <span class="tl-note">야경, 대화, 편안한 밤</span>
+          </div>
+        </li>
+      </ul>
+      <div class="alert" style="margin-top:0.6rem;">
+        ✅ 핵심 장소: 닭갈비 맛집 → 펜션 → 펜션 주변 &middot; 이동·식사·휴식 모두 포함, <strong>여유로운 일정</strong>
+      </div>
+    </section>
+
+    <!-- ==================== 2일차 일정 ==================== -->
+    <section class="card">
+      <h2 class="card-title">📅 2일차 &mdash; 8월 14일 (금)</h2>
+      <p class="day-sub" style="margin-bottom:0.6rem; font-size:0.85rem; color:#8a8070;">
+        펜션 마무리 + 서울 복귀
+      </p>
+      <ul class="timeline">
+        <li>
+          <span class="tl-time">08:00~09:00</span>
+          <div class="tl-content">
+            <strong>☀️ 기상 / 아침</strong>
+            <span class="tl-note">펜션에서 간단한 아침 (커피, 간식 등)</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">09:00~10:30</span>
+          <div class="tl-content">
+            <strong>🌿 마지막 펜션 여유 ⭐</strong>
+            <span class="tl-note">바깥 공기 마시며 여유롭게</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">10:30~11:00</span>
+          <div class="tl-content">
+            <strong>🏡 체크아웃</strong>
+            <span class="tl-note">짐 정리</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">11:00~12:00</span>
+          <div class="tl-content">
+            <strong>🚗 자유시간</strong>
+            <span class="tl-note">가볍게 드라이브 / 근처 잠시 구경</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">12:00~13:30</span>
+          <div class="tl-content">
+            <strong>🍜 막국수 점심</strong>
+            <span class="tl-note">학곡리막국수닭갈비(막국수+닭갈비) or 시내 막국수 전문점</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">13:30~15:00</span>
+          <div class="tl-content">
+            <strong>🚗 서울 복귀</strong>
+            <span class="tl-note">춘천IC → 서울양양고속도로 → 서울</span>
+          </div>
+        </li>
+        <li>
+          <span class="tl-time">15:00~</span>
+          <div class="tl-content">
+            <strong>🏠 도착</strong>
+            <span class="tl-note">여행 마무리!</span>
+          </div>
+        </li>
+      </ul>
+      <div class="alert" style="margin-top:0.6rem;">
+        ✅ 핵심 장소: 펜션 마무리 → 막국수 점심 → 자가용 복귀 &middot; 오후 일찍 복귀, <strong>다음 날 부담 없음</strong>
+      </div>
+    </section>
+
+    <!-- ==================== 액티비티 후보 ==================== -->
+    <section class="card">
+      <h2 class="card-title">🍽️ 액티비티 &amp; 맛집 후보</h2>
+
+      <h3 style="font-size:0.9rem; font-weight:600; margin:0 0 0.4rem; color:#2c2c2c;">🐔 닭갈비 맛집 (카카오맵 검색)</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th></th><th>맛집명</th><th>위치</th><th>특징</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="rank rank-1">1</span></td><td><strong>우미닭갈비 본점</strong></td><td>조양동</td><td>현지 유명 맛집</td></tr>
+          <tr><td><span class="rank rank-2">2</span></td><td><strong>조약돌숯불닭갈비</strong></td><td>낙원동</td><td>숯불구이, 한적함 👍</td></tr>
+          <tr><td><span class="rank">3</span></td><td><strong>혜정닭갈비</strong></td><td>조양동</td><td>골목 안쪽</td></tr>
+          <tr><td><span class="rank">4</span></td><td><strong>학곡리막국수닭갈비</strong></td><td>석사동</td><td>막국수+닭갈비 세트 👍</td></tr>
+          <tr><td><span class="rank">5</span></td><td><strong>우성닭갈비 본점</strong></td><td>동면 만천리</td><td>외곽 한적한 분위기 👍</td></tr>
+          <tr><td><span class="rank">6</span></td><td><strong>춘천명물닭갈비</strong></td><td>삼천동</td><td>시내 외곽</td></tr>
+          <tr><td><span class="rank">7</span></td><td><strong>시민닭갈비</strong></td><td>석사동</td><td>현지인 맛집</td></tr>
+        </tbody>
+      </table>
+      <div class="alert" style="margin-top:0.6rem;">
+        💡 명동닭갈비골목은 유명하지만 줄이 길 수 있어요. 복잡한 곳을 피한다면 <strong>조약돌숯불닭갈비</strong>나 <strong>학곡리막국수닭갈비</strong>가 한적한 편입니다.
+      </div>
+
+      <h3 style="font-size:0.9rem; font-weight:600; margin:1rem 0 0.4rem; color:#2c2c2c;">🍜 둘째날 점심 (막국수)</h3>
+      <table class="data-table">
+        <tbody>
+          <tr><td><strong>학곡리막국수닭갈비</strong></td><td>석사동</td><td>막국수 + 닭갈비 한 번에</td></tr>
+          <tr><td><strong>시내 막국수 전문점</strong></td><td>춘천 시내</td><td>당일 분위기 보고 결정</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== 숙소 / 교통 ==================== -->
+    <section class="card">
+      <h2 class="card-title">🏡 숙소 후보 &amp; 🚗 교통</h2>
+
+      <h3 style="font-size:0.9rem; font-weight:600; margin:0 0 0.4rem; color:#2c2c2c;">🏡 독채 펜션 (마이리얼트립 검색)</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th></th><th>펜션명</th><th>위치</th><th>가격(1박)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="rank rank-1">⭐</span></td>
+            <td><strong>별꽃숲독채펜션</strong></td>
+            <td>서면 당림리</td>
+            <td><strong>180,000원</strong></td>
+          </tr>
+          <tr><td></td><td colspan="3" style="font-size:0.78rem; color:#8a8070; padding-top:0;">독채 · 조용한 시골 분위기 · 가성비 최고 · 무료취소</td></tr>
+          <tr>
+            <td><span class="rank rank-2">⭐</span></td>
+            <td><strong>풍경채독채펜션</strong></td>
+            <td>동면 장학리</td>
+            <td><strong>249,000원</strong></td>
+          </tr>
+          <tr><td></td><td colspan="3" style="font-size:0.78rem; color:#8a8070; padding-top:0;">독채 · '풍경'을 내세운 펜션 · 뷰 맛집 예상 · 무료취소</td></tr>
+          <tr>
+            <td><span class="rank">⭐</span></td>
+            <td><strong>숲속내음독채펜션</strong></td>
+            <td>남산면 백양리</td>
+            <td><strong>250,000원</strong></td>
+          </tr>
+          <tr><td></td><td colspan="3" style="font-size:0.78rem; color:#8a8070; padding-top:0;">복층 독채 · 개별바베큐 가능 · 숲속 분위기 · 무료취소</td></tr>
+        </tbody>
+      </table>
+
+      <div class="alert" style="margin-top:0.6rem;">
+        💰 예산 가이드: 숙소 18~25만원 + 식비(3회) 약 10만원 + 기름값 약 5만원 = <strong>약 33~40만원</strong> (60만원 내에서 충분)
+      </div>
+
+      <h3 style="font-size:0.9rem; font-weight:600; margin:1rem 0 0.4rem; color:#2c2c2c;">🚗 자가용 경로 (서울 → 춘천)</h3>
+      <table class="data-table">
+        <tbody>
+          <tr><td><strong>주요 경로</strong></td><td>서울 → 올림픽대로/강변북로 → 서울양양고속도로 → 춘천IC</td></tr>
+          <tr><td><strong>소요시간</strong></td><td>약 1시간 30분 ~ 2시간 (교통상황 변동)</td></tr>
+          <tr><td><strong>통행료</strong></td><td>약 4,000~6,000원 (하이패스)</td></tr>
+          <tr><td><strong>산길 여부</strong></td><td>🚫 산길 거의 없음 (고속도로 + 시내도로 위주)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== 예약 체크리스트 ==================== -->
+    <section class="card">
+      <h2 class="card-title">✅ 예약 체크리스트</h2>
+      <p style="font-size:0.82rem; color:#8a8070; margin-bottom:0.6rem;">
+        아래 항목들을 하나씩 체크해보세요!
+      </p>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="c1">
+          <label for="c1">
+            <strong>펜션 예약</strong> — 마이리얼트립에서 별꽃숲·풍경채·숲속내음 중 선택
+            <span class="cat cat-accom">숙소</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c2">
+          <label for="c2">
+            <strong>닭갈비 식당 확인</strong> — 당일 운영 여부 확인 (조약돌숯불닭갈비 or 우성닭갈비 본점)
+            <span class="cat cat-food">식사</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c3">
+          <label for="c3">
+            <strong>둘째날 막국수 식당 확인</strong> — 학곡리막국수닭갈비 or 시내 막국수집
+            <span class="cat cat-food">식사</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c4">
+          <label for="c4">
+            <strong>자가용 점검</strong> — 하이패스 잔액 확인, 네비게이션 업데이트, 차량 상태 점검
+            <span class="cat cat-transport">교통</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c5">
+          <label for="c5">
+            <strong>8월 초 날씨 재확인</strong> — 단기예보 업데이트 후 날씨 체크
+            <span class="cat cat-prep">준비</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c6">
+          <label for="c6">
+            <strong>간식·음료 장보기</strong> — 펜션에서 먹을 간식, 아침 식사거리, 음료 준비
+            <span class="cat cat-prep">준비</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c7">
+          <label for="c7">
+            <strong>여벌 옷·세면도구 챙기기</strong> — 8월 무더위 대비 얇은 옷, 선크림, 모기퇴치제
+            <span class="cat cat-prep">준비</span>
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="c8">
+          <label for="c8">
+            <strong>비상 연락처 확인</strong> — 펜션 전화번호, 춘천 IC, 길안내 앱 준비
+            <span class="cat cat-transport">교통</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ==================== 주의사항 알림 ==================== -->
+    <section class="card">
+      <h2 class="card-title">⚠️ 꼭 읽어주세요</h2>
+      <div class="alert">
+        <strong>📌 가격 · 운영 정보는 실시간 변동됩니다.</strong><br>
+        이 페이지에 표시된 숙소 가격, 맛집 운영 여부, 좌석 상황, 예약 가능 여부는
+        <strong>2026년 6월 23일 조회 시점</strong>의 정보이며, 실제와 다를 수 있습니다.<br><br>
+        <strong>📌 최종 예약은 공식 사이트에서 직접 확인해주세요.</strong><br>
+        - 펜션 예약: <a href="https://www.myrealtrip.com" target="_blank" rel="noopener">마이리얼트립</a> 공식 사이트<br>
+        - 맛집 정보: 카카오맵 · 네이버 등에서 당일 운영 여부 재확인<br>
+        - 교통 정보: 네비게이션 앱으로 실시간 경로 확인<br><br>
+        <strong>📌 개인정보 보호</strong><br>
+        이 페이지에는 예약번호, 여권번호, 전화번호, 이메일, 계정 정보, API 키 등
+        어떤 개인정보도 포함되어 있지 않습니다. 개인정보는 공식 사이트에서 직접 입력하세요.
+      </div>
+    </section>
+
+    <!-- ==================== 푸터 ==================== -->
+    <div class="footer">
+      <p>이 페이지는 AI 여행비서(travel-secretary)가 생성한 여행 계획을 기반으로 제작되었습니다.</p>
+      <p>open-code travel-secretary project</p>
+    </div>
+
+  </div>
+
+  <!-- ==================== 간단한 JavaScript ==================== -->
+  <script>
+    // 체크박스 상태를 localStorage에 저장 (브라우저를 닫았다 열어도 유지)
+    (function() {
+      const STORAGE_KEY = 'chuncheon_trip_checklist';
+      const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+
+      // 저장된 상태 복원
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved)) {
+          checkboxes.forEach((cb, i) => {
+            if (saved[i]) cb.checked = true;
+          });
+        }
+      } catch(e) { /* ignore */ }
+
+      // 상태 변경 시 저장
+      function saveState() {
+        const state = Array.from(checkboxes).map(cb => cb.checked);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch(e) { /* ignore */ }
+      }
+      checkboxes.forEach(cb => cb.addEventListener('change', saveState));
+    })();
+  </script>
+
+</body>
+</html>
